@@ -11,28 +11,25 @@ import java.time.Duration;
 
 public class Utils extends RunCucumberTest {
 
-    Duration duration;
+    static Duration duration;
     public static final int SECONDS = 10;
 
-    public Utils() {
-        this.duration = Duration.ofSeconds(SECONDS);
-    }
-
-    public void waitElementBePresent(By element) {
-        WebDriverWait wait = new WebDriverWait(driver, duration);
+    public static void waitElementBePresent(By element) {
+        duration = Duration.ofSeconds(SECONDS);
+        WebDriverWait wait = new WebDriverWait(getDriver(), duration);
         wait.until(ExpectedConditions.elementToBeClickable(element));
     }
 
-    public void scrollDown() throws InterruptedException {
-        JavascriptExecutor jse = (JavascriptExecutor) driver;
+    public static void scrollDown() throws InterruptedException {
+        JavascriptExecutor jse = (JavascriptExecutor) getDriver();
         jse.executeScript("window.scroll(0, 11000)");
         Thread.sleep(2000);
     }
 
-    public void accessApplication() {
-        driver.get("https://automationpratice.com.br/");
+    public static void accessApplication() {
+        getDriver().get("https://automationpratice.com.br/");
         waitElementBePresent(By.className("top_header_left"));
-        Assert.assertTrue("Não acessou a aplicação", driver.findElement(By.className("top_header_left")).isDisplayed());
+        Assert.assertTrue("Não acessou a aplicação", getDriver().findElement(By.className("top_header_left")).isDisplayed());
     }
 
 }

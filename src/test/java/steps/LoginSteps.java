@@ -5,6 +5,7 @@ import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
 import pages.LoginPage;
 import runner.RunCucumberTest;
+import support.Utils;
 
 public class LoginSteps extends RunCucumberTest {
 
@@ -15,11 +16,11 @@ public class LoginSteps extends RunCucumberTest {
     public static final String INVALID_PASSWORD = "12345";
     public static final String VALID_PASSWORD = "123456";
 
-    LoginPage loginPage = new LoginPage(driver);
+    LoginPage loginPage = new LoginPage();
 
     @Given("^that I am on the automation practice website$")
     public void that_I_am_on_the_automation_practice_website() {
-        loginPage.accessApplication();
+        Utils.accessApplication();
     }
 
     @Given("^I access the login page$")
