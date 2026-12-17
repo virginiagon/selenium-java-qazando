@@ -3,28 +3,16 @@ package runner;
 import cucumber.api.CucumberOptions;
 import cucumber.api.junit.Cucumber;
 import org.junit.AfterClass;
-import org.junit.BeforeClass;
 import org.junit.runner.RunWith;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.chrome.ChromeDriver;
 
 @RunWith(Cucumber.class)
 @CucumberOptions(
         plugin = {"json:target/reports/cucumberReport.json", "html:target/reports/"},
         features = "src/test/resources/features",
-        tags = {"@login"}, //~@ignore
+        tags = {"@newsletter"}, //~@ignore
         glue = {"steps"}
 )
-public class RunCucumberTest {
-
-    public static WebDriver driver;
-
-    @BeforeClass
-    public static void start() {
-        String chromeDriver = "chromedriver";
-        System.setProperty("webdriver.chrome.driver", chromeDriver);
-        driver = new ChromeDriver();
-    }
+public class RunCucumberTest extends RunBase {
 
     @AfterClass
     public static void stop() {

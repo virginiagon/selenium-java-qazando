@@ -2,12 +2,11 @@ package pages;
 
 import org.junit.Assert;
 import org.openqa.selenium.By;
-import org.openqa.selenium.WebDriver;
+import runner.RunCucumberTest;
 import support.Utils;
 
-public class LoginPage extends Utils {
+public class LoginPage extends RunCucumberTest {
 
-    WebDriver driver;
     private final By btnLogin = By.id("btnLogin");
     private final By inputUser = By.id("user");
     private final By inputPassword = By.id("password");
@@ -15,40 +14,36 @@ public class LoginPage extends Utils {
     private final By titleSuccess = By.id("swal2-title");
     private final By subtitleSuccess = By.id("swal2-html-container");
 
-    public LoginPage(WebDriver driver) {
-        this.driver = driver;
-    }
-
     public void accessLoginPage() {
-        driver.findElement(By.className("fa-user")).click();
+        getDriver().findElement(By.className("fa-user")).click();
     }
 
     public void submitLogin() throws InterruptedException {
-        waitElementBePresent(btnLogin);
-        driver.findElement(btnLogin).click();
+        Utils.waitElementBePresent(btnLogin);
+        getDriver().findElement(btnLogin).click();
     }
 
     public void errorMessage(String messageExpected) {
-        driver.findElement(messageError).isDisplayed();
-        String messageActual = driver.findElement(messageError).getText();
+        getDriver().findElement(messageError).isDisplayed();
+        String messageActual = getDriver().findElement(messageError).getText();
         Assert.assertEquals(messageExpected, messageActual);
     }
 
     public void fillEmail(String email) {
-        waitElementBePresent(inputUser);
-        driver.findElement(inputUser).sendKeys(email);
+        Utils.waitElementBePresent(inputUser);
+        getDriver().findElement(inputUser).sendKeys(email);
     }
 
 
     public void fillPassword(String password) {
-        waitElementBePresent(inputPassword);
-        driver.findElement(inputPassword).sendKeys(password);
+        Utils.waitElementBePresent(inputPassword);
+        getDriver().findElement(inputPassword).sendKeys(password);
     }
 
     public void successMessage(String titleExpected, String subtitleExpected) {
-        waitElementBePresent(titleSuccess);
-        String titleActual = driver.findElement(titleSuccess).getText();
-        String subtitleActual = driver.findElement(subtitleSuccess).getText();
+        Utils.waitElementBePresent(titleSuccess);
+        String titleActual = getDriver().findElement(titleSuccess).getText();
+        String subtitleActual = getDriver().findElement(subtitleSuccess).getText();
 
         Assert.assertEquals(titleExpected, titleActual);
         Assert.assertEquals(subtitleExpected, subtitleActual);
