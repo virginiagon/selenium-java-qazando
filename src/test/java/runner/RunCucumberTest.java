@@ -9,7 +9,7 @@ import org.junit.runner.RunWith;
 @CucumberOptions(
         plugin = {"json:target/reports/cucumberReport.json", "html:target/reports/"},
         features = "src/test/resources/features",
-        tags = {"@newsletter"}, //~@ignore
+        tags = {"~@ignore"},
         glue = {"steps"}
 )
 public class RunCucumberTest extends RunBase {

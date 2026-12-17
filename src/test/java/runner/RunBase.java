@@ -13,14 +13,10 @@ public class RunBase {
     public enum Browser {CHROME, FIREFOX}
 
     public static WebDriver getDriver() {
-        if(driver == null) {
-            return getDriver(Browser.CHROME);
-        } else {
             return driver;
-        }
     }
 
-    public static WebDriver getDriver(Browser browser) {
+    public static void getDriver(Browser browser) {
         if(driver != null) {
             driver.quit();
         }
@@ -37,7 +33,6 @@ public class RunBase {
             default:
                 throw new IllegalArgumentException("Invalid browser");
         }
-        return driver;
     }
 
     private static void setChromeDriver() {
