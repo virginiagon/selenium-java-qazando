@@ -27,6 +27,7 @@ public class Utils extends RunCucumberTest {
     }
 
     public static void accessApplication() {
+        getDriver(Browser.CHROME);
         getDriver().get("https://automationpratice.com.br/");
         waitElementBePresent(By.className("top_header_left"));
         Assert.assertTrue("Não acessou a aplicação", getDriver().findElement(By.className("top_header_left")).isDisplayed());
